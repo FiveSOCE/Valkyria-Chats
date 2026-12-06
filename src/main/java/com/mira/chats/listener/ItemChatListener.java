@@ -21,8 +21,9 @@ public final class ItemChatListener implements Listener {
         this.itemLinkService = itemLinkService;
     }
 
-    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onChat(AsyncChatEvent event) {
+        event.message(itemLinkService.linkCoordinates(event.message()));
         if (!plugin.getConfig().getBoolean("item-link.enabled", true)) {
             return;
         }
