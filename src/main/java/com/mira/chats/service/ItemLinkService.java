@@ -21,6 +21,7 @@ public final class ItemLinkService {
     private static final LegacyComponentSerializer LEGACY = LegacyComponentSerializer.legacySection();
     private static final PlainTextComponentSerializer PLAIN = PlainTextComponentSerializer.plainText();
 
+    private static final Pattern COORDINATES = Pattern.compile("(?i)\\[(-?\\d{1,8}),\\s*(-?\\d{1,5}),\\s*(-?\\d{1,8})\\]");
     private final MiraChats plugin;
 
     public ItemLinkService(MiraChats plugin) {
@@ -140,17 +141,23 @@ public final class ItemLinkService {
     public Component linkCoordinates(Component message) {
         if (!plugin.getConfig().getBoolean("coordinate-links.enabled", true)) return message;
         return message.replaceText(TextReplacementConfig.builder()
-                .match(Pattern.compile("(?i)\\[(-?\\d{1,8}),\\s*(-?\\d{1,5}),\\s*(-?\\d{1,8})\\]"))
+                .match(COORDINATES)
                 .replacement((match, builder) -> builder
-                        .color(NamedTextColor.YELLOW)
+                        .color(coordinateColor())
                         .clickEvent(ClickEvent.copyToClipboard(match.group(1) + ", " + match.group(2) + ", " + match.group(3)))
                         .hoverEvent(HoverEvent.showText(Component.text("Click to copy coordinates"))))
                 .build());
     }
 
+    private NamedTextColor coordinateColor() {
+        String configured = plugin.getConfig().getString("coordinate-links.color", "yellow");
+        NamedTextColor color = NamedTextColor.NAMES.value(configured.toLowerCase(Locale.ROOT));
+        return color == null ? NamedTextColor.YELLOW : color;
+    }
+
     public boolean containsCoordinates(String message) {
         return plugin.getConfig().getBoolean("coordinate-links.enabled", true)
-                && Pattern.compile("(?i)\\[(-?\\d{1,8}),\\s*(-?\\d{1,5}),\\s*(-?\\d{1,8})\\]").matcher(message).find();
+                && COORDINATES.matcher(message).find();
     }
 
     public Component replacePlaceholders(Component message, ItemStack item) {
