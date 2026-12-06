@@ -9,7 +9,9 @@ ValkyriaChats enhances normal player chat with native item hover previews, click
 | **Paper 1.18.2** | 17 | `MiraChats_1.18.2.jar` | [Download 1.18.2 JAR](https://github.com/FiveSOCE/Valkyria-Chats/releases/download/dev-1.18.2/MiraChats_1.18.2.jar) |
 | **Paper 1.21.11–26.3** | Java 21 baseline; Paper 26.3 requires Java 25 | `ValkyriaChats_1.21.11-26.3.jar` | [Download modern JAR](https://github.com/FiveSOCE/Valkyria-Chats/releases/download/valkyria-modern-1.21.11-26.3/ValkyriaChats_1.21.11-26.3.jar) |
 
-**Build status:** The modern Valkyria JAR has passed the Paper 1.21.11 and 26.3 API compilation checks and has been published. The release asset has been verified via GitHub. In-game runtime testing remains outstanding. Paper 1.19–1.21.10 is not verified.
+**Build status:** Latest QOL source `e07e45a` passed [CI run 47662467230](https://github.com/FiveSOCE/Valkyria-Chats/actions/runs/47662467230) and the modern JAR is published. Release asset SHA-256: `2cd90fdee2db9d7913a76f72dd3344e4bafe91ba5af1a1fbf333e376b90b780d`. In-game testing remains outstanding.
+
+**Latest QOL update:** Explicit [x, y, z] coordinate links support coordinate-links.enabled and coordinate-links.color.
 
 [Legacy source](https://github.com/FiveSOCE/Valkyria-Chats/tree/compat/1.18.2) · [Modern source](https://github.com/FiveSOCE/Valkyria-Chats) · [All releases](https://github.com/FiveSOCE/Valkyria-Chats/releases)
 
