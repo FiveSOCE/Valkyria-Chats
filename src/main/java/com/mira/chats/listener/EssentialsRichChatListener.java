@@ -102,7 +102,8 @@ public final class EssentialsRichChatListener implements Listener {
                 || inventoryToken != null
                 || enderChestToken != null
                 || mentionsRequested
-                || hasFactionPrefix;
+                || hasFactionPrefix
+                || richService.containsCoordinates(message);
 
         if (!hasRichContent) {
             return;
