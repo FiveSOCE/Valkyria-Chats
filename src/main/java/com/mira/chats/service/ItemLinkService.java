@@ -132,7 +132,25 @@ public final class ItemLinkService {
             result = replaceMentions(result);
         }
 
-        return result;
+        return linkCoordinates(result);
+    }
+
+    // Only explicit coordinates typed by the sender are enriched. Never insert
+    // the player's current location or change the existing recipient set.
+    public Component linkCoordinates(Component message) {
+        if (!plugin.getConfig().getBoolean("coordinate-links.enabled", true)) return message;
+        return message.replaceText(TextReplacementConfig.builder()
+                .match(Pattern.compile("(?i)\\[(-?\\d{1,8}),\\s*(-?\\d{1,5}),\\s*(-?\\d{1,8})\\]"))
+                .replacement((match, builder) -> builder
+                        .color(NamedTextColor.YELLOW)
+                        .clickEvent(ClickEvent.copyToClipboard(match.group(1) + ", " + match.group(2) + ", " + match.group(3)))
+                        .hoverEvent(HoverEvent.showText(Component.text("Click to copy coordinates"))))
+                .build());
+    }
+
+    public boolean containsCoordinates(String message) {
+        return plugin.getConfig().getBoolean("coordinate-links.enabled", true)
+                && Pattern.compile("(?i)\\[(-?\\d{1,8}),\\s*(-?\\d{1,5}),\\s*(-?\\d{1,8})\\]").matcher(message).find();
     }
 
     public Component replacePlaceholders(Component message, ItemStack item) {
