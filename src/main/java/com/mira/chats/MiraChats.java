@@ -145,6 +145,27 @@ public class MiraChats extends JavaPlugin {
         return true;
     }
 
+    public ChannelService.ChannelMode getChannelMode(Player player) {
+        return channelService.get(player);
+    }
+
+    public void forwardPublicChat(Player player, String message) {
+        if (player == null || message == null || message.isBlank()) return;
+        java.util.UUID id = player.getUniqueId();
+        getServer().getScheduler().runTask(this, () -> {
+            Player online = getServer().getPlayer(id);
+            if (online == null || getChannelMode(online) == ChannelService.ChannelMode.LOCAL) return;
+            var discord = getServer().getPluginManager().getPlugin("ValkyriaDiscord");
+            if (discord == null || !discord.isEnabled()) return;
+            try {
+                discord.getClass().getMethod("publicChat", java.util.UUID.class, String.class, String.class)
+                        .invoke(discord, id, online.getName(), message);
+            } catch (ReflectiveOperationException ex) {
+                if (getConfig().getBoolean("debug", false)) getLogger().warning("Discord public-chat API unavailable");
+            }
+        });
+    }
+
     public ItemLinkService getItemLinkService() {
         return itemLinkService;
     }

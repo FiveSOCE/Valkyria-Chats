@@ -51,6 +51,14 @@ public final class EssentialsRichChatListener implements Listener {
         handle(event);
     }
 
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void forwardGlobal(GlobalChatEvent event) {
+        if (channelService.get(event.getPlayer()) == ChannelService.ChannelMode.LOCAL) return;
+        if (event.getRecipients().containsAll(plugin.getServer().getOnlinePlayers())) {
+            plugin.forwardPublicChat(event.getPlayer(), event.getMessage());
+        }
+    }
+
     private void handle(ChatEvent event) {
         channelService.apply(event);
 
@@ -138,12 +146,18 @@ public final class EssentialsRichChatListener implements Listener {
             );
         }
 
+        // Rich chat is cancelled and manually delivered by this listener, so it
+        // cannot reach the normal MONITOR forwarding hook.
+        boolean publicDelivery = event instanceof GlobalChatEvent
+                && channelService.get(player) != ChannelService.ChannelMode.LOCAL
+                && recipients.containsAll(plugin.getServer().getOnlinePlayers());
         Component finalLine = richLine;
         plugin.getServer().getScheduler().runTask(plugin, () -> {
             for (Player recipient : recipients) {
                 recipient.sendMessage(finalLine);
             }
             plugin.getServer().getConsoleSender().sendMessage(finalLine);
+            if (publicDelivery) plugin.forwardPublicChat(player, message);
         });
     }
 

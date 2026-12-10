@@ -124,3 +124,6 @@ Set `debug: true` in `plugins/ValkyriaChats/config.yml` for rich-chat logging.
 | `/mchannel global` | Send to all online players. |
 | `/mchannel local` | Chat within the configured local radius. |
 | `/mch <auto\|global\|local>` | Alias for `/mchannel`. |
+
+## ValkyriaDiscord integration
+The Discord bridge uses the explicit public-chat hook for Essentials global messages, including manually delivered rich chat. Local and restricted recipient sets are excluded. Paper mode is handled by ValkyriaDiscord's guarded event listener. Install matching current releases of both plugins; runtime privacy testing is required before enabling the bridge.
