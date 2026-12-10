@@ -9,9 +9,9 @@ ValkyriaChats enhances normal player chat with native item hover previews, click
 | **Paper 1.18.2** | 17 | `MiraChats_1.18.2.jar` | [Download 1.18.2 JAR](https://github.com/FiveSOCE/Valkyria-Chats/releases/download/dev-1.18.2/MiraChats_1.18.2.jar) |
 | **Paper 1.21.11–26.3** | Java 21 baseline; Paper 26.3 requires Java 25 | `ValkyriaChats_1.21.11-26.3.jar` | [Download modern JAR](https://github.com/FiveSOCE/Valkyria-Chats/releases/download/valkyria-modern-1.21.11-26.3/ValkyriaChats_1.21.11-26.3.jar) |
 
-**Build status:** Latest QOL source `e07e45a` passed [CI run 47662467230](https://github.com/FiveSOCE/Valkyria-Chats/actions/runs/47662467230) and the modern JAR is published. Release asset SHA-256: `2cd90fdee2db9d7913a76f72dd3344e4bafe91ba5af1a1fbf333e376b90b780d`. In-game testing remains outstanding.
+**Build status:** Discord integration source `929295e` passed [CI run 48450682744](https://github.com/FiveSOCE/Valkyria-Chats/actions/runs/48450682744) for both modern Paper API targets and the modern JAR is published. In-game testing remains outstanding.
 
-**Latest QOL update:** Explicit [x, y, z] coordinate links support coordinate-links.enabled and coordinate-links.color.
+**Previous QOL update:** Explicit [x, y, z] coordinate links support coordinate-links.enabled and coordinate-links.color.
 
 [Legacy source](https://github.com/FiveSOCE/Valkyria-Chats/tree/compat/1.18.2) · [Modern source](https://github.com/FiveSOCE/Valkyria-Chats) · [All releases](https://github.com/FiveSOCE/Valkyria-Chats/releases)
 
@@ -126,4 +126,4 @@ Set `debug: true` in `plugins/ValkyriaChats/config.yml` for rich-chat logging.
 | `/mch <auto\|global\|local>` | Alias for `/mchannel`. |
 
 ## ValkyriaDiscord integration
-The Discord bridge uses the explicit public-chat hook for Essentials global messages, including manually delivered rich chat. Local and restricted recipient sets are excluded. Paper mode is handled by ValkyriaDiscord's guarded event listener. Install matching current releases of both plugins; runtime privacy testing is required before enabling the bridge.
+The Discord bridge uses the explicit public-chat hook for Essentials global messages, including manually delivered rich chat. Local and restricted recipient sets are excluded. Paper mode is handled by ValkyriaDiscord's guarded event listener. Install the matching [ValkyriaDiscord release](https://github.com/FiveSOCE/Valkyria-Discord/releases/download/valkyria-modern-1.21.11-26.3/ValkyriaDiscord_1.21.11-26.3.jar) alongside the modern Chats release; runtime privacy testing is required before enabling the bridge.
